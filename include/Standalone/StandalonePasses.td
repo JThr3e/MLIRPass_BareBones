@@ -11,18 +11,11 @@
 
 include "mlir/Pass/PassBase.td"
 
-def StandaloneSwitchBarFoo: Pass<"standalone-switch-bar-foo", "::mlir::ModuleOp"> {
-  let summary = "Switches the name of a FuncOp named `bar` to `foo` and folds.";
+def GemmShardPass: Pass<"gemm-sharding", "::mlir::ModuleOp"> {
+  let summary = "shards linalg.matmul and linalg.matvec operations";
   let description = [{
-    Switches the name of a FuncOp named `bar` to `foo` and folds.
     ```
-    func.func @bar() {
-      return
-    }
-    // Gets transformed to:
-    func.func @foo() {
-      return
-    }
+    // TODO: implement
     ```
   }];
 }
